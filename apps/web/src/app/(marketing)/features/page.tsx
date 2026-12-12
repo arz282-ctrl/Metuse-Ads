@@ -6,7 +6,7 @@ import { FinalCta } from "@/components/marketing/final-cta";
 import { FEATURES } from "@/data/features";
 
 export const metadata: Metadata = {
-  title: "Features — Metuse AI",
+  title: "Features — Metuse Ads",
   description:
     "Research agents, video generation and cloud editing, approval-gated publishing, and ads with analytics — one connected pipeline.",
 };

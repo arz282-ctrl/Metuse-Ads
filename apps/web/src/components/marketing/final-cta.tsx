@@ -12,10 +12,10 @@ export function FinalCta() {
             id="cta-heading"
             className="mx-auto max-w-2xl text-3xl font-bold tracking-tight text-balance sm:text-4xl"
           >
-            Start shipping client content this week
+            Launch your first approved campaign this week
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed opacity-90 sm:text-base">
-            Create your free workspace and connect your first channel in minutes.
+            Create your free workspace and connect your first ad account in minutes.
           </p>
           <div className="mt-8">
             <Link href="/register">

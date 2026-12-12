@@ -5,28 +5,28 @@ export type Faq = {
 
 export const FAQS: Faq[] = [
   {
-    question: "Which platforms can Metuse publish to?",
+    question: "Which platforms does Metuse Ads work with?",
     answer:
-      "Instagram and Facebook through the official Meta APIs — feed posts, Reels, and carousels — with insights synced back into your workspace.",
+      "Meta advertising through the official Marketing API and Conversions API — ad accounts, campaigns, budgets, and server-side events, synced into your workspace.",
   },
   {
-    question: "Do I stay in control of what ships?",
+    question: "Do I stay in control of spend?",
     answer:
-      "Yes. Nothing publishes without a human approval, retries can never double-post, and ad campaigns are always created paused so spend never starts by accident.",
+      "Yes. Campaigns always launch paused, nothing executes without a version-bound human approval, and budget increases need explicit confirmation. Every mutation is audit-logged.",
   },
   {
     question: "How does client work stay separate?",
     answer:
-      "Each client gets an isolated workspace with its own connections, content calendar, approvals, and audit trail. Teammates only see the workspaces they belong to.",
+      "Each client gets an isolated workspace with its own ad accounts, approvals, and audit trail. Teammates and reviewers only see the workspaces they belong to.",
   },
   {
     question: "What do I need to start?",
     answer:
-      "Just an email address — signing up creates your first workspace immediately. Connect Meta and Google accounts later through a guided OAuth flow whenever you're ready to publish.",
+      "Just an email address — signing up creates your first workspace immediately. Connect Meta ad accounts later through a guided OAuth flow whenever you're ready.",
   },
   {
-    question: "Who is Metuse AI for?",
+    question: "Who is Metuse Ads for?",
     answer:
-      "Agencies running social for clients, and creators or operators who want research, production, publishing, and reporting in one system instead of five tools.",
+      "Agencies managing Meta ads for clients, and store owners who want prompt-to-campaign drafts with guardrails instead of a black-box AI spending their budget.",
   },
 ];

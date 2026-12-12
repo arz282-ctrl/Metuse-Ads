@@ -161,6 +161,16 @@ export const adsApi = {
       { method: "POST" }
     ),
 
+  decideApproval: (
+    workspaceId: string,
+    approvalId: string,
+    payload: { decision: "approved" | "rejected"; notes?: string }
+  ) =>
+    adsRequest<{ approval_id: string; status: string }>(
+      `/api/v1/workspaces/${workspaceId}/ads/approvals/${approvalId}/decide`,
+      { method: "POST", body: JSON.stringify(payload) }
+    ),
+
   executeDraft: (workspaceId: string, draftId: string, idempotencyKey: string) =>
     adsRequest<{ draft: AdDraftRecord; verified_via_remote_check: boolean }>(
       `/api/v1/workspaces/${workspaceId}/ads/drafts/${draftId}/execute`,

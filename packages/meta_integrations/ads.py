@@ -2040,6 +2040,66 @@ class AdsOperationsService:
             status=appr.status,
         )
 
+    def decide_approval(
+        self,
+        session: Session,
+        *,
+        workspace_id: UUID,
+        approval_id: UUID,
+        actor_user_id: UUID,
+        decision: str,
+        notes: str | None = None,
+        request_id: UUID | None = None,
+    ) -> AdApprovalRequestView:
+        """Record an explicit human decision on a pending ads approval."""
+        if decision not in (ApprovalStatus.APPROVED.value, ApprovalStatus.REJECTED.value):
+            raise ValidationDomainError("Decision must be 'approved' or 'rejected'.")
+        appr = session.get(Approval, approval_id)
+        if appr is None or appr.workspace_id != workspace_id:
+            raise NotFoundError("Approval not found in this workspace.")
+        if appr.approval_type not in (
+            ApprovalType.CAMPAIGN_EXECUTION.value,
+            ApprovalType.BUDGET_CHANGE.value,
+        ):
+            raise ValidationDomainError("Only campaign and budget approvals can be decided here.")
+        if appr.status != ApprovalStatus.PENDING.value:
+            raise ConflictError(f"Approval is '{appr.status}', not 'pending'.")
+        appr.status = decision
+        appr.decided_by_user_id = actor_user_id
+        appr.decision_notes = (notes or "").strip() or None
+        appr.decided_at = datetime.now(UTC)
+        session.add(
+            AuditLog(
+                id=uuid4(),
+                workspace_id=workspace_id,
+                client_id=appr.client_id,
+                actor_user_id=actor_user_id,
+                action=(
+                    AuditAction.APPROVAL_APPROVED.value
+                    if decision == ApprovalStatus.APPROVED.value
+                    else AuditAction.APPROVAL_REJECTED.value
+                ),
+                target_type="approval",
+                target_id=str(appr.id),
+                request_id=request_id,
+                metadata_json={
+                    "approval_id": str(appr.id),
+                    "approval_type": appr.approval_type,
+                    "target_type": appr.target_type,
+                    "target_id": str(appr.target_id),
+                },
+            )
+        )
+        session.flush()
+        return AdApprovalRequestView(
+            approval_id=appr.id,
+            approval_type=appr.approval_type,
+            target_type=appr.target_type,
+            target_id=appr.target_id,
+            target_version_sha256=appr.target_version_sha256,
+            status=appr.status,
+        )
+
     def execute_draft(
         self,
         session: Session,

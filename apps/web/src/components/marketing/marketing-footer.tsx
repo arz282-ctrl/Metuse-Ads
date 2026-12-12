@@ -21,10 +21,10 @@ export function MarketingFooter() {
             <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
               <Sparkles className="h-4 w-4" />
             </span>
-            <span className="text-base font-bold tracking-tight">Metuse AI</span>
+            <span className="text-base font-bold tracking-tight">Metuse Ads</span>
           </div>
           <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted-foreground">
-            The AI social growth and media operations workspace for agencies and creators.
+            Approval-gated Meta advertising for agencies and store owners.
           </p>
         </div>
         <nav aria-label="Product">
@@ -64,8 +64,8 @@ export function MarketingFooter() {
       </div>
       <div className="border-t border-border">
         <div className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-5 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-6">
-          <p>© 2026 Metuse AI. All rights reserved.</p>
-          <p>Research, create, publish, and measure — from one workspace.</p>
+          <p>© 2026 Metuse Ads. All rights reserved.</p>
+          <p>Draft, approve, and launch Meta ads — from one workspace.</p>
         </div>
       </div>
     </footer>
