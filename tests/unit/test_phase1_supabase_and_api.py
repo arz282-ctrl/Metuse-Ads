@@ -288,24 +288,9 @@ def test_alembic_migration_graph_has_single_linear_head() -> None:
     script = ScriptDirectory.from_config(cfg)
 
     heads = script.get_heads()
-    assert heads == ["0014_ai_runtime_rls"]
+    assert heads == ["0001_ads_baseline"]
     revisions = [rev.revision for rev in script.walk_revisions()]
-    assert revisions == [
-        "0014_ai_runtime_rls",
-        "0013_durable_ai_runtime",
-        "0012_sprint_a_global_meta_webhook_routing",
-        "0011_phase8b_persistent_secret_vault",
-        "0010_phase8_social_auth_and_capi",
-        "0009_phase7_ads_and_controlled_execution",
-        "0008_phase6_publishing_and_insights",
-        "0007_phase5_meta_connections",
-        "0006_phase4_cloud_editing_and_approvals",
-        "0005_phase3_video_generation_gateway",
-        "0004_phase2_ai_workers_and_usage",
-        "0003_supabase_compat",
-        "0002_harden_functions_search_path",
-        "0001_initial_schema",
-    ]
+    assert revisions == ["0001_ads_baseline"]
 
 
 def test_fastapi_endpoints_security_cors_rbac_and_supabase_jwks_auth() -> None:
