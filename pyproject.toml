@@ -3,9 +3,9 @@ requires = ["hatchling>=1.25.0"]
 build-backend = "hatchling.build"
 
 [project]
-name = "metuse-ai"
+name = "metuse-ads"
 version = "0.1.0"
-description = "Metuse AI — Tenant-aware social growth and media operations platform"
+description = "Metuse Ads — AI-assisted Meta ads with approval-gated launch, guardrails, and Conversions API"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [

@@ -14,7 +14,6 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session, sessionmaker
 
 from database.models import User, UserIdentity
-from packages.ai_runtime import AiRuntimeService
 from packages.auth import (
     SESSION_COOKIE_NAME,
     InMemorySessionStore,
@@ -26,7 +25,6 @@ from packages.auth import (
     resolve_jwt_secret,
     verify_supabase_jwt_from_settings,
 )
-from packages.media_engine import CloudEditingService, RenderBackend, create_render_backend
 from packages.meta_integrations import (
     AdsOperationsService,
     CapiClient,
@@ -48,14 +46,8 @@ from packages.muse_adapter import MuseAdapter, create_muse_adapter
 from packages.shared.config import BaseAppSettings
 from packages.shared.enums import ErrorCode
 from packages.shared.errors import AuthenticationError, MetuseError
-from packages.skill_runtime import SkillRegistry
 from packages.storage import InMemoryStorageBackend, S3StorageBackend, StorageBackend
 from packages.tenancy import create_app_engine, create_session_factory, rls_transaction
-from packages.video_gateway import (
-    VideoGatewayRegistry,
-    VideoGatewayService,
-    build_default_video_registry,
-)
 
 
 @dataclass(frozen=True)
@@ -143,18 +135,13 @@ class AppContainer:
     session_factory: sessionmaker[Session] | None
     session_store: SessionStore
     auth_rate_limiter: InMemoryRateLimiter
-    skill_registry: SkillRegistry
     muse_adapter: MuseAdapter
     storage: StorageBackend
-    video_registry: VideoGatewayRegistry
-    video_service: VideoGatewayService
-    editing_service: CloudEditingService
     secret_store: SecretStore
     meta_service: MetaConnectionService
     publishing_service: PublishingAndInsightsService
     ads_service: AdsOperationsService
     capi_service: CapiService
-    ai_runtime_service: AiRuntimeService
     supabase_jwks_cache: SupabaseJwksCache | None = None
 
     @classmethod
@@ -165,17 +152,13 @@ class AppContainer:
         session_factory: sessionmaker[Session] | None = None,
         session_store: SessionStore | None = None,
         supabase_jwks_cache: SupabaseJwksCache | None = None,
-        skill_registry: SkillRegistry | None = None,
         muse_adapter: MuseAdapter | None = None,
         storage: StorageBackend | None = None,
-        video_registry: VideoGatewayRegistry | None = None,
-        render_backend: RenderBackend | None = None,
         meta_graph_client: MetaGraphClient | None = None,
         secret_store: SecretStore | None = None,
         publisher_client: MetaPublisherClient | None = None,
         ads_client: MetaAdsClient | None = None,
         capi_client: CapiClient | None = None,
-        ai_runtime_service: AiRuntimeService | None = None,
         enable_db: bool = True,
     ) -> AppContainer:
         _validate_production_settings(settings)
@@ -242,18 +225,6 @@ class AppContainer:
                 public_endpoint_url=settings.get_s3_public_endpoint_url(),
             )
 
-        resolved_video_registry = video_registry or build_default_video_registry(settings)
-        resolved_video_service = VideoGatewayService(
-            settings=settings,
-            registry=resolved_video_registry,
-            storage=resolved_storage,
-        )
-        resolved_renderer = render_backend or create_render_backend(settings)
-        resolved_editing_service = CloudEditingService(
-            settings=settings,
-            storage=resolved_storage,
-            renderer=resolved_renderer,
-        )
         resolved_secret_store: SecretStore
         if secret_store is not None:
             resolved_secret_store = secret_store
@@ -313,32 +284,20 @@ class AppContainer:
             secret_store=resolved_secret_store,
             capi_client=resolved_capi_client,
         )
-        resolved_skill_registry = skill_registry or SkillRegistry()
         resolved_muse_adapter = muse_adapter or create_muse_adapter(settings)
-        resolved_ai_runtime_service = ai_runtime_service or AiRuntimeService(
-            settings=settings,
-            storage=resolved_storage,
-            muse_adapter=resolved_muse_adapter,
-            skill_registry=resolved_skill_registry,
-        )
 
         return cls(
             settings=settings,
             session_factory=resolved_factory,
             session_store=resolved_store,
             auth_rate_limiter=InMemoryRateLimiter(max_requests=30, window_seconds=60),
-            skill_registry=resolved_skill_registry,
             muse_adapter=resolved_muse_adapter,
             storage=resolved_storage,
-            video_registry=resolved_video_registry,
-            video_service=resolved_video_service,
-            editing_service=resolved_editing_service,
             secret_store=resolved_secret_store,
             meta_service=resolved_meta_service,
             publishing_service=resolved_publishing_service,
             ads_service=resolved_ads_service,
             capi_service=resolved_capi_service,
-            ai_runtime_service=resolved_ai_runtime_service,
             supabase_jwks_cache=resolved_jwks,
         )
 
