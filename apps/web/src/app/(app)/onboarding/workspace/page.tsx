@@ -31,7 +31,7 @@ export default function WorkspaceOnboardingPage() {
       });
       setActiveWorkspaceId(ws.id);
       await refreshSession();
-      router.replace("/dashboard");
+      router.replace("/ads");
     } catch (err) {
       setError(
         err instanceof ApiClientError ? err.message : "Failed to create workspace."

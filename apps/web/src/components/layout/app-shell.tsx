@@ -4,13 +4,8 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
-  Bot,
   Building2,
-  CalendarClock,
-  Clapperboard,
-  Film,
-  FolderKanban,
-  LayoutDashboard,
+  FlaskConical,
   Link2,
   LogOut,
   Megaphone,
@@ -27,15 +22,10 @@ import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 
 const NAV_ITEMS = [
-  { href: "/dashboard", label: "Overview", icon: LayoutDashboard },
-  { href: "/clients", label: "Clients", icon: Users },
-  { href: "/jobs", label: "AI Workers", icon: FolderKanban },
-  { href: "/ai", label: "AI Runtime", icon: Bot },
-  { href: "/video", label: "Video Studio", icon: Film },
-  { href: "/studio", label: "Cloud Studio", icon: Clapperboard },
+  { href: "/ads", label: "Ads Console", icon: Megaphone },
+  { href: "/playground", label: "Playground", icon: FlaskConical },
   { href: "/connections", label: "Connections", icon: Link2 },
-  { href: "/publishing", label: "Publishing", icon: CalendarClock },
-  { href: "/ads", label: "Ads Ops", icon: Megaphone },
+  { href: "/clients", label: "Clients", icon: Users },
   { href: "/onboarding/workspace", label: "New Workspace", icon: Building2 },
   { href: "/onboarding/client", label: "New Client", icon: PlusCircle },
 ];
@@ -61,13 +51,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     <div className="flex h-full flex-col justify-between">
       <div className="space-y-6">
         <div className="flex items-center justify-between px-2">
-          <Link href="/dashboard" className="flex items-center gap-2.5">
+          <Link href="/ads" className="flex items-center gap-2.5">
             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-sm">
               <Sparkles className="h-4 w-4" />
             </div>
             <div>
-              <p className="text-sm font-semibold tracking-tight">Metuse AI</p>
-              <p className="text-[11px] text-muted-foreground">Agency OS · Durable Runtime</p>
+              <p className="text-sm font-semibold tracking-tight">Metuse Ads</p>
+              <p className="text-[11px] text-muted-foreground">Approval-gated Meta ads</p>
             </div>
           </Link>
           <button
@@ -133,10 +123,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <div className="mx-2 rounded-lg border border-border bg-secondary/40 p-3">
           <div className="flex items-center gap-2 text-xs font-medium text-foreground">
             <ShieldCheck className="h-3.5 w-3.5 text-emerald-500" />
-            <span>Durable AI Runtime Active</span>
+            <span>Guardrails On</span>
           </div>
           <p className="mt-1 text-[11px] leading-relaxed text-muted-foreground">
-            Durable Sessions, SSE Replay, Approval Gates, Workers, Video Studio, Meta Login & Ads Ops.
+            PAUSED-first launches, approval gates, budget caps, and CAPI attribution.
           </p>
         </div>
       </div>

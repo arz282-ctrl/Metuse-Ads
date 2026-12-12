@@ -5,16 +5,16 @@ import { TextReveal } from "@/components/motion/TextReveal";
 import { Button } from "@/components/ui/button";
 
 const BULLETS = [
-  "Client workspaces with isolated data",
-  "Human approval before anything publishes",
-  "Live Meta and Google connections",
+  "Campaigns always launch paused — spend never starts by accident",
+  "Human approval before anything spends a cent",
+  "Live Meta connections with per-workspace vaults",
 ];
 
 const PIPELINE_STEPS = [
-  { name: "Research", detail: "12 trends scanned", state: "done" },
-  { name: "Draft", detail: "3 Reels ready", state: "done" },
-  { name: "Approval", detail: "2 pending review", state: "active" },
-  { name: "Publish", detail: "Queued for 19:30", state: "queued" },
+  { name: "Connect", detail: "2 ad accounts synced", state: "done" },
+  { name: "Draft", detail: "Prompt-built campaign", state: "done" },
+  { name: "Approval", detail: "1 pending review", state: "active" },
+  { name: "Launch", detail: "Paused until approved", state: "queued" },
 ] as const;
 
 const DOT: Record<(typeof PIPELINE_STEPS)[number]["state"], string> = {
@@ -29,13 +29,13 @@ export function Hero() {
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 pb-16 pt-14 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:pb-24 lg:pt-20">
         <div>
           <TextReveal
-            text="The AI workspace for agency content"
+            text="Meta ads that never spend without approval"
             className="block text-4xl font-bold leading-[1.08] tracking-tight text-balance sm:text-5xl lg:text-6xl"
           />
           <Reveal delay={0.15}>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-              Metuse AI researches trends, drafts videos and copy, publishes to Instagram and
-              Facebook, and reports what worked — with your approval on everything that ships.
+              Metuse Ads syncs your ad accounts, drafts campaigns from a prompt, and launches
+              them paused — with client approval and budget guardrails on everything that spends.
             </p>
           </Reveal>
           <Reveal delay={0.25}>

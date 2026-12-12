@@ -1,8 +1,8 @@
 import {
   BarChart3,
-  Clapperboard,
-  Search,
-  Send,
+  Link2,
+  ShieldCheck,
+  Sparkles,
   type LucideIcon,
 } from "lucide-react";
 
@@ -18,33 +18,30 @@ export type Feature = {
 export const FEATURES: Feature[] = [
   {
     index: "01",
-    title: "Research agents",
-    blurb: "Trend scans and SEO briefs land in your workspace every morning.",
-    points: ["Daily trend research per client", "SEO and AEO briefs matched to demand"],
-    icon: Search,
+    title: "Meta connect",
+    blurb: "Link ad accounts and Pages with guided OAuth in minutes.",
+    points: ["Agency and creator connection types", "Per-workspace encrypted token vault"],
+    icon: Link2,
   },
   {
     index: "02",
-    title: "Video + editing",
-    blurb: "Generate clips, cut them in the cloud, and version every edit.",
-    points: ["Multi-provider video generation", "Cloud timeline editing with QA checks"],
-    icon: Clapperboard,
+    title: "Prompt-to-campaign drafts",
+    blurb: "Describe the campaign; get a validated draft with budget guardrails.",
+    points: ["Objective, audience, budget, and copy checked", "Drafts never spend until approved"],
+    icon: Sparkles,
   },
   {
     index: "03",
-    title: "Publishing + approvals",
-    blurb: "Schedule everywhere, approve anything, never double-post.",
-    points: [
-      "Approval-gated Instagram and Facebook publishing",
-      "Duplicate prevention with version-bound sign-off",
-    ],
-    icon: Send,
+    title: "Approval gates",
+    blurb: "Clients approve exact versions; edits invalidate stale sign-off.",
+    points: ["Version-bound approval with hash binding", "PAUSED-first launches, zero surprise spend"],
+    icon: ShieldCheck,
   },
   {
     index: "04",
-    title: "Ads + analytics",
-    blurb: "Read, draft, and launch Meta campaigns that start paused.",
-    points: ["Ad discovery with prompt-built drafts", "Spend tracking plus Conversions API"],
+    title: "Measure with CAPI",
+    blurb: "Sync delivery, track spend, and send server-side conversions.",
+    points: ["Campaign, ad set, and ad snapshots", "Conversions API with hashed PII"],
     icon: BarChart3,
   },
 ];

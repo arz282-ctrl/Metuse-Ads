@@ -27,7 +27,7 @@ export default function LoginPage() {
     try {
       await apiClient.login({ email: email.trim(), password });
       await refreshSession();
-      router.replace("/dashboard");
+      router.replace("/ads");
     } catch (err) {
       setError(
         err instanceof ApiClientError ? err.message : "Sign-in failed. Check your credentials."
@@ -47,7 +47,7 @@ export default function LoginPage() {
           <div>
             <CardTitle>Welcome back</CardTitle>
             <CardDescription className="mt-1">
-              Sign in to your workspace to keep shipping client content.
+              Sign in to your workspace to manage Meta ads with approval gates.
             </CardDescription>
           </div>
         </CardHeader>
@@ -103,7 +103,7 @@ export default function LoginPage() {
               <SocialLoginButtons mode="signin" />
             </div>
             <p className="text-center text-xs text-muted-foreground">
-              New to Metuse AI?{" "}
+              New to Metuse Ads?{" "}
               <Link href="/register" className="font-medium text-indigo-400 hover:underline">
                 Create an account
               </Link>

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Annotated, Any
+from typing import Annotated, Any, Literal
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, Header, Query, status
@@ -88,6 +88,13 @@ class SendCapiEventPayload(BaseModel):
     action_source: str = Field(default="website", max_length=32)
     event_id: str | None = Field(default=None, max_length=128)
     test_event_code: str | None = Field(default=None, max_length=64)
+
+
+class DecideApprovalPayload(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    decision: Literal["approved", "rejected"]
+    notes: str | None = Field(default=None, max_length=2000)
 
 
 class RequestBudgetChangePayload(BaseModel):
@@ -368,6 +375,37 @@ def post_request_draft_approval(
             workspace_id=workspace_id,
             draft_id=draft_id,
             actor_user_id=actor.user_id,
+            request_id=request_id,
+        )
+
+
+@router.post(
+    "/approvals/{approval_id}/decide",
+    response_model=AdApprovalRequestView,
+)
+def post_decide_approval(
+    workspace_id: UUID,
+    approval_id: UUID,
+    body: DecideApprovalPayload,
+    actor: Annotated[AuthenticatedActor, Depends(get_current_actor)],
+    session_factory: Annotated[sessionmaker[Session], Depends(get_session_factory)],
+    container: Annotated[AppContainer, Depends(get_container)],
+    request_id: Annotated[UUID, Depends(get_request_id)],
+) -> AdApprovalRequestView:
+    with tenant_transaction(
+        session_factory,
+        user_id=actor.user_id,
+        workspace_id=workspace_id,
+        request_id=request_id,
+    ) as (session, ctx):
+        _require_ws_perm(ctx, "approvals:decide")
+        return container.ads_service.decide_approval(
+            session,
+            workspace_id=workspace_id,
+            approval_id=approval_id,
+            actor_user_id=actor.user_id,
+            decision=body.decision,
+            notes=body.notes,
             request_id=request_id,
         )
 

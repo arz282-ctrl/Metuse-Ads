@@ -4,18 +4,18 @@ import { SectionHeading } from "@/components/marketing/section-heading";
 const PAINS = [
   {
     index: "01",
-    title: "Ideas live in chats and docs",
-    body: "Trends, briefs, and feedback scatter across tools. Nobody knows what to make next.",
+    title: "Ads Manager eats hours",
+    body: "Objectives, audiences, budgets, and copy — rebuilt by hand for every client, every campaign.",
   },
   {
     index: "02",
-    title: "Publishing is manual toil",
-    body: "Copy, export, upload, caption, schedule — repeated for every client, every day.",
+    title: "AI tools spend without asking",
+    body: "Handing an agent your ad account feels reckless when any misclick can burn budget.",
   },
   {
     index: "03",
-    title: "Reporting eats Fridays",
-    body: "Screenshots and spreadsheets instead of answers about what actually worked.",
+    title: "Attribution is guesswork",
+    body: "Browser pixels miss conversions. Without server-side events, winning ads look like losers.",
   },
 ];
 
@@ -24,7 +24,7 @@ export function Problem() {
     <section aria-labelledby="problem-heading" className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-24">
       <SectionHeading
         label="The problem"
-        title={<span id="problem-heading">Agencies stall on content operations</span>}
+        title={<span id="problem-heading">Agencies stall on Meta ads operations</span>}
       />
       <div className="mt-10 divide-y divide-border border-y border-border">
         {PAINS.map((pain, position) => (

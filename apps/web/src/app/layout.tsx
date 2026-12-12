@@ -3,7 +3,7 @@ import { AuthProvider } from "@/lib/auth-context";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Metuse AI — AI Social Growth & Media Operations for Agencies",
+  title: "Metuse Ads — Approval-gated Meta ads with guardrails",
   description:
     "Research, plan, create, publish, and measure client content from one AI-powered workspace. Start free.",
 };

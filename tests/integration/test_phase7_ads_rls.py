@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import os
 from collections.abc import Iterator
-from datetime import UTC, datetime
 from uuid import UUID, uuid4
 
 import pytest
@@ -13,7 +12,7 @@ from sqlalchemy import create_engine, func, select, table, text
 from sqlalchemy.engine import Engine
 from sqlalchemy.orm import Session, sessionmaker
 
-from database.models import Approval, AuditLog
+from database.models import AuditLog
 from database.seeds.seed_dev import seed_canonical_roles
 from packages.meta_integrations import (
     AdsOperationsService,
@@ -150,19 +149,23 @@ def test_phase7_tables_have_force_rls_enabled(owner_engine: Engine) -> None:
 
 def _approve_approval(
     session: Session,
+    ads_svc: AdsOperationsService,
     *,
+    workspace_id: UUID,
     approval_id: UUID,
     actor_user_id: UUID,
     notes: str,
 ) -> None:
-    """Mark an Approval row approved (ads-repo replacement for the editing service)."""
-    appr = session.get(Approval, approval_id)
-    assert appr is not None
-    appr.status = ApprovalStatus.APPROVED.value
-    appr.decided_by_user_id = actor_user_id
-    appr.decision_notes = notes
-    appr.decided_at = datetime.now(UTC)
-    session.flush()
+    """Approve via the service decide path (exercises the endpoint logic)."""
+    decided = ads_svc.decide_approval(
+        session,
+        workspace_id=workspace_id,
+        approval_id=approval_id,
+        actor_user_id=actor_user_id,
+        decision=ApprovalStatus.APPROVED.value,
+        notes=notes,
+    )
+    assert decided.status == ApprovalStatus.APPROVED.value
 
 
 def test_phase7_ads_read_approval_gated_execution_budget_safety_and_rls(
@@ -313,6 +316,8 @@ def test_phase7_ads_read_approval_gated_execution_budget_safety_and_rls(
             )
             _approve_approval(
                 session,
+                ads_svc,
+                workspace_id=ws_a.id,
                 approval_id=appr_req_1.approval_id,
                 actor_user_id=user_a,
                 notes="Approved v1",
@@ -346,6 +351,8 @@ def test_phase7_ads_read_approval_gated_execution_budget_safety_and_rls(
 
             _approve_approval(
                 session,
+                ads_svc,
+                workspace_id=ws_a.id,
                 approval_id=appr_req_2.approval_id,
                 actor_user_id=user_a,
                 notes="Explicit campaign execution approval for v2",
@@ -385,6 +392,8 @@ def test_phase7_ads_read_approval_gated_execution_budget_safety_and_rls(
 
             _approve_approval(
                 session,
+                ads_svc,
+                workspace_id=ws_a.id,
                 approval_id=budget_appr.approval_id,
                 actor_user_id=user_a,
                 notes="Confirmed daily budget increase to $80",

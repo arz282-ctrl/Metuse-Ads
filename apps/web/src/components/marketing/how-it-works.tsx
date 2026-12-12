@@ -5,17 +5,17 @@ const STEPS = [
   {
     index: "1",
     title: "Connect",
-    body: "Link Meta and Google in a guided OAuth flow. Tokens stay encrypted and isolated per workspace.",
+    body: "Link Meta ad accounts in a guided OAuth flow. Tokens stay encrypted and isolated per workspace.",
   },
   {
     index: "2",
-    title: "Create",
-    body: "Agents research, draft, and edit. You review versions and approve — never raw files.",
+    title: "Draft",
+    body: "Describe the campaign in a prompt. You get a validated draft with budget guardrails — zero spend.",
   },
   {
     index: "3",
-    title: "Publish & measure",
-    body: "Approve once. Metuse posts on schedule, then reports views, spend, and what to do next.",
+    title: "Approve & launch",
+    body: "A human approves the exact version. Metuse launches it paused, then tracks spend and CAPI events.",
   },
 ];
 

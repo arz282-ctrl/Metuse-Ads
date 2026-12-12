@@ -36,7 +36,7 @@ function SocialCallbackInner({ provider }: { provider: SocialProvider }) {
         }
         // New social users land on Connections to grant business asset access;
         // returning users go straight to the dashboard.
-        router.replace(res.is_new_user ? "/connections" : "/dashboard");
+        router.replace(res.is_new_user ? "/connections" : "/ads");
       } catch (err) {
         setError(
           err instanceof ApiClientError ? err.message : "Social sign-in failed."

@@ -54,7 +54,7 @@ export default function RegisterPage() {
             <Sparkles className="h-4 w-4" />
           </div>
           <div>
-            <CardTitle>Start free with Metuse AI</CardTitle>
+            <CardTitle>Start free with Metuse Ads</CardTitle>
             <CardDescription className="mt-1">
               Create your account and first workspace in under a minute. No credit card.
             </CardDescription>

@@ -176,6 +176,24 @@ export default function AdsConsolePage() {
     }
   }
 
+  async function handleDecide(draftId: string, approvalId: string, decision: "approved" | "rejected") {
+    if (!activeWorkspace) return;
+    setBusyId(draftId);
+    setError(null);
+    try {
+      const res = await adsApi.decideApproval(activeWorkspace.workspace_id, approvalId, {
+        decision,
+        notes: decision === "approved" ? "Approved from Ads Console" : "Rejected from Ads Console",
+      });
+      setNotice(`Approval ${res.approval_id} ${res.status}.`);
+      await loadData();
+    } catch (err) {
+      setError(err instanceof ApiClientError ? err.message : "Decision failed.");
+    } finally {
+      setBusyId(null);
+    }
+  }
+
   async function handlePromptDraft(e: React.FormEvent) {
     e.preventDefault();
     if (!activeWorkspace || !selectedAccountId) return;
@@ -554,6 +572,27 @@ export default function AdsConsolePage() {
                       <ShieldCheck className="h-3.5 w-3.5" />
                       Request Approval
                     </Button>
+                    {draft.approval_id && (
+                      <>
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          disabled={busyId === draft.id}
+                          onClick={() => void handleDecide(draft.id, draft.approval_id ?? "", "approved")}
+                        >
+                          <CheckCircle2 className="h-3.5 w-3.5" />
+                          Approve
+                        </Button>
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          disabled={busyId === draft.id}
+                          onClick={() => void handleDecide(draft.id, draft.approval_id ?? "", "rejected")}
+                        >
+                          Reject
+                        </Button>
+                      </>
+                    )}
                     <Button
                       size="sm"
                       disabled={busyId === draft.id}
