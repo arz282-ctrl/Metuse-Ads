@@ -1,4 +1,6 @@
-# Metuse AI
+# Metuse Ads
+
+> Split from [Metuse-AI](https://github.com/arz282-ctrl/Metuse-AI): the ads product (Meta sync, prompt-to-campaign drafts, approval-gated launch, budget guardrails, Conversions API) plus the shared platform core. Video, editing, publishing, research, writing, and creative workers live in the monolith and future splits.
 
 Cloud-first AI Social Growth & Media Operations Platform for agencies and creators: research, plan, create, edit, publish and measure social content from one tenant-aware system.
 

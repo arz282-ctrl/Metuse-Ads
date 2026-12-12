@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import os
 from collections.abc import Iterator
+from datetime import UTC, datetime
 from uuid import UUID, uuid4
 
 import pytest
@@ -12,9 +13,8 @@ from sqlalchemy import create_engine, func, select, table, text
 from sqlalchemy.engine import Engine
 from sqlalchemy.orm import Session, sessionmaker
 
-from database.models import AuditLog
+from database.models import Approval, AuditLog
 from database.seeds.seed_dev import seed_canonical_roles
-from packages.media_engine import CloudEditingService, MockRenderBackend
 from packages.meta_integrations import (
     AdsOperationsService,
     EncryptedSecretStore,
@@ -26,13 +26,13 @@ from packages.shared.config import BaseAppSettings, normalize_database_url
 from packages.shared.enums import (
     AdDraftStatus,
     AdObjective,
+    ApprovalStatus,
     AuditAction,
     ErrorCode,
     MetaConnectionType,
     WorkspaceType,
 )
 from packages.shared.errors import MetuseError, NotFoundError
-from packages.storage import InMemoryStorageBackend
 from packages.tenancy import (
     create_client,
     create_session_factory,
@@ -148,6 +148,23 @@ def test_phase7_tables_have_force_rls_enabled(owner_engine: Engine) -> None:
         assert forced is True, f"FORCE RLS not enabled on {tbl}"
 
 
+def _approve_approval(
+    session: Session,
+    *,
+    approval_id: UUID,
+    actor_user_id: UUID,
+    notes: str,
+) -> None:
+    """Mark an Approval row approved (ads-repo replacement for the editing service)."""
+    appr = session.get(Approval, approval_id)
+    assert appr is not None
+    appr.status = ApprovalStatus.APPROVED.value
+    appr.decided_by_user_id = actor_user_id
+    appr.decision_notes = notes
+    appr.decided_at = datetime.now(UTC)
+    session.flush()
+
+
 def test_phase7_ads_read_approval_gated_execution_budget_safety_and_rls(
     owner_engine: Engine,
     app_session_factory: sessionmaker[Session],
@@ -165,13 +182,7 @@ def test_phase7_ads_read_approval_gated_execution_budget_safety_and_rls(
         ads_kill_switch=False,
         ads_max_daily_budget_cents=500_000,
     )
-    storage = InMemoryStorageBackend(bucket="metuse-p7-test")
     secret_store = EncryptedSecretStore.from_settings(settings)
-    editing_svc = CloudEditingService(
-        settings=settings,
-        storage=storage,
-        renderer=MockRenderBackend(),
-    )
     meta_svc = MetaConnectionService(
         settings=settings,
         graph_client=MockMetaGraphClient(),
@@ -300,9 +311,8 @@ def test_phase7_ads_read_approval_gated_execution_budget_safety_and_rls(
                 draft_id=draft.id,
                 actor_user_id=user_a,
             )
-            editing_svc.approve(
+            _approve_approval(
                 session,
-                workspace_id=ws_a.id,
                 approval_id=appr_req_1.approval_id,
                 actor_user_id=user_a,
                 notes="Approved v1",
@@ -334,9 +344,8 @@ def test_phase7_ads_read_approval_gated_execution_budget_safety_and_rls(
                 )
             assert pending_exc.value.code == ErrorCode.ADS_APPROVAL_REQUIRED
 
-            editing_svc.approve(
+            _approve_approval(
                 session,
-                workspace_id=ws_a.id,
                 approval_id=appr_req_2.approval_id,
                 actor_user_id=user_a,
                 notes="Explicit campaign execution approval for v2",
@@ -374,9 +383,8 @@ def test_phase7_ads_read_approval_gated_execution_budget_safety_and_rls(
                 )
             assert b_pend.value.code == ErrorCode.ADS_APPROVAL_REQUIRED
 
-            editing_svc.approve(
+            _approve_approval(
                 session,
-                workspace_id=ws_a.id,
                 approval_id=budget_appr.approval_id,
                 actor_user_id=user_a,
                 notes="Confirmed daily budget increase to $80",
